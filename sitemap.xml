@@ -1,9 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://antonioddesiderio.github.io/</loc></url>
-  <url><loc>https://antonioddesiderio.github.io/play.html</loc></url>
-  <url><loc>https://antonioddesiderio.github.io/play_cube.html</loc></url>
-  <url><loc>https://antonioddesiderio.github.io/play_tetris.html</loc></url>
-  <url><loc>https://antonioddesiderio.github.io/play_invaders.html</loc></url>
-  <url><loc>https://antonioddesiderio.github.io/play_stock_rider.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://antonioddesiderio.github.io/</loc>
+    <lastmod>2026-11-13</lastmod>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://antonioddesiderio.github.io/assets/antonio-desiderio.jpg</image:loc>
+      <image:title>Antonio Desiderio — Postdoctoral Researcher at ISI Foundation</image:title>
+      <image:caption>Portrait of Antonio Desiderio, Postdoctoral Researcher in Computational Social Science and Complex Systems at the ISI Foundation.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://antonioddesiderio.github.io/play.html</loc>
+    <lastmod>2026-11-13</lastmod>
+    <priority>0.5</priority>
+  </url>
 </urlset>

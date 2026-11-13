@@ -45,6 +45,7 @@
 /* Profile Picture Polish */
 .profile-img {
     width: 100%;
+    height: auto;
     aspect-ratio: 1;
     display: block;
     border-radius: 50%;
@@ -183,7 +184,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, .nav-logo {
+h1, h2, h3, .nav-logo, #intro-greeting {
     font-family: var(--font-display);
     font-weight: 800;
     line-height: 1.1;
@@ -473,7 +474,7 @@ a:hover {
     content: '';
     position: absolute;
     left: 0;
-    bottom: -var(--space-2xs);
+    bottom: calc(-1 * var(--space-xs));
     width: var(--space-4xl);
     height: 3px;
     background: var(--accent-color);
@@ -482,6 +483,36 @@ a:hover {
 /* Profile Section */
 .profile-layout {
     display: block;
+}
+
+.profile-header {
+    margin-bottom: var(--space-2xl);
+}
+
+.profile-header h1 {
+    font-size: var(--step-3);
+    margin-bottom: var(--space-sm);
+}
+
+.profile-subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    position: relative;
+    display: block;
+    padding-bottom: var(--space-sm);
+}
+
+.profile-subtitle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: var(--space-4xl);
+    height: 3px;
+    background: var(--accent-color);
 }
 
 .profile-text {
@@ -518,6 +549,10 @@ a:hover {
 }
 
 /* Lists */
+.item-list {
+    list-style: none;
+}
+
 .list-item {
     margin-bottom: var(--space-2xl);
     padding-left: var(--space-lg);
@@ -1157,12 +1192,18 @@ body.nav-open {
 }
 
 /* Contacts Section */
-.contacts-title {
+.contacts-title,
+.section h2.contacts-title {
     font-size: 1.2rem;
     margin-top: 2rem;
     margin-bottom: 0.5rem;
     font-family: var(--font-mono);
     color: var(--text-primary);
+    display: block;
+}
+
+.section h2.contacts-title::after {
+    content: none;
 }
 
 .contacts-area {

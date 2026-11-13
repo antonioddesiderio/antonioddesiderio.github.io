@@ -91,16 +91,19 @@ function populateContent() {
 
     // Jobs
     const jobList = document.getElementById('jobs-list');
-    DATA.jobs.forEach(job => {
-        const li = document.createElement('li');
-        li.className = 'list-item';
-        li.innerHTML = `
-            <h3>${job.title}</h3>
-            <span class="meta">${job.institution} | ${job.year}</span>
-            <p>${job.description}</p>
-        `;
-        jobList.appendChild(li);
-    });
+    if (jobList) {
+        jobList.innerHTML = '';
+        DATA.jobs.forEach(job => {
+            const li = document.createElement('li');
+            li.className = 'list-item';
+            li.innerHTML = `
+                <h3>${job.title}</h3>
+                <span class="meta">${job.institution} | ${job.year}</span>
+                <p>${job.description}</p>
+            `;
+            jobList.appendChild(li);
+        });
+    }
 
     // Visiting & Grants
     const grantContainer = document.querySelector('#jobs .container.mt-4');
@@ -139,7 +142,7 @@ function populateContent() {
     const { emails, socials } = DATA.contacts || {};
 
     if (contactsContainer && (emails || socials)) {
-        let contactsHtml = `<h3 class="contacts-title">Contacts</h3><div class="contacts-area">`;
+        let contactsHtml = `<h2 class="contacts-title">Contacts</h2><div class="contacts-area">`;
 
         if (emails && emails.length > 0) {
             contactsHtml += `<div class="emails-list">`;
@@ -283,7 +286,7 @@ function loadPublications() {
                     // Interaction: clicking the card opens the link
                     div.addEventListener('click', (e) => {
                         if (e.target.tagName !== 'A') {
-                            window.open(pub.link, '_blank');
+                            window.open(pub.link, '_blank', 'noopener,noreferrer');
                         }
                     });
 
@@ -304,6 +307,7 @@ function loadManga() {
         .then(data => {
             const container = document.getElementById('manga-list');
             if (!container) return;
+            container.innerHTML = '';
 
             data.forEach(item => {
                 const li = document.createElement('li');
@@ -501,7 +505,7 @@ function loadStudents(filter = 'all') {
 }
 
 function setupStudentFilters() {
-    const buttons = document.querySelectorAll('.filter-btn');
+    const buttons = document.querySelectorAll('#students .filters-container .filter-btn');
     buttons.forEach(btn => {
         btn.addEventListener('click', () => {
             // Remove active class

@@ -36,7 +36,7 @@ export const DATA = {
             institution: "Bank of Italy",
             year: "Oct. 2019 - Apr. 2020",
             description: `I have built and analysed the Knowledge Graph of Italian Companies (KG-IC), employed during the COVID-19 crisis (Golden Power).<br>
-            More informations can be found here: <a href="https://www.bankit.art" target="_blank" rel="noopener noreferrer">ART</a>, <a href="https://kg19.bankit.art" target="_blank" rel="noopener noreferrer">KG-COVID-19</a>`
+            More information can be found here: <a href="https://www.bankit.art" target="_blank" rel="noopener noreferrer">ART</a>, <a href="https://kg19.bankit.art" target="_blank" rel="noopener noreferrer">KG-COVID-19</a>`
         },
         {
             title: "Master Degree in Theoretical Physics",
@@ -53,7 +53,7 @@ export const DATA = {
             year: "Oct. 2013 - Dec. 2016",
             description: `Final Grade: 110/110 cum laude<br>
             Thesis Title: Formal theory of Scattering: the case of Coulomb potential<br>
-            Topics: Physics,Quantum Field Theory<br>
+            Topics: Physics, Quantum Field Theory<br>
             Supervisors: Professor Nazario Tantalo`
         }
     ],
@@ -68,7 +68,7 @@ export const DATA = {
             { name: "X", url: "https://x.com/ADTony_" },
             { name: "Bluesky", url: "https://bsky.app/profile/adtony.bsky.social" },
             { name: "GitHub", url: "https://github.com/RiegelGestr" },
-            { name: "Google Scholar", url: "https://scholar.google.com/citations?user=v3MYshMAAAAJ&hl=it&authuser=1" },
+            { name: "Google Scholar", url: "https://scholar.google.com/citations?user=v3MYshMAAAAJ" },
             { name: "ORCID", url: "https://orcid.org/0000-0002-9971-450X" },
 
         ]
@@ -78,7 +78,7 @@ export const DATA = {
             id: 1,
             name: "Anna Mancini",
             collaborators: "Prof. Giulio Cimini, Prof. Riccardo Di Clemente",
-            university: "University of Tor Vergata",
+            university: "University of Rome Tor Vergata",
             year: "2021",
             tags: ["Master", "Physics", "Social Media"]
         },
@@ -102,7 +102,7 @@ export const DATA = {
             id: 4,
             name: "Gioacchino Mauri",
             collaborators: "Prof. Giulio Cimini",
-            university: "Univeristy of Rome Tor Vergata",
+            university: "University of Rome Tor Vergata",
             year: "2022",
             tags: ["Master", "Physics", "Finance"]
         },
@@ -110,7 +110,7 @@ export const DATA = {
             id: 5,
             name: "Giulia Di Palma",
             collaborators: "Prof. Giulio Cimini, Prof. Mauro Sbragaglia, Dr. Francesca Pelusi",
-            university: "Univeristy of Rome Tor Vergata",
+            university: "University of Rome Tor Vergata",
             year: "2022",
             tags: ["Master", "Physics", "Machine Learning"]
         },
@@ -118,7 +118,7 @@ export const DATA = {
             id: 6,
             name: "Daniele Cirulli",
             collaborators: "Prof. Giulio Cimini, Dr. Fabio Saracco",
-            university: "Univeristy of Rome Tor Vergata",
+            university: "University of Rome Tor Vergata",
             year: "2023",
             tags: ["Master", "Physics", "Social Media"]
         },
@@ -241,7 +241,7 @@ export const DATA = {
             name: "Dr. Sándor Juhász",
             university: "Corvinus University of Budapest",
             coords: [47.486157,19.0556806],
-            site: "https://sandorjuhasz.com//",
+            site: "https://sandorjuhasz.com/",
             tag: "Urban Dynamics"
         },
         {
@@ -282,7 +282,7 @@ export const DATA = {
 
         {
             period: "October-December 2024",
-            institution: "ISTI Institute of CNR, Department of Computer Science Univeristy of Pisa and Scuola Normale Superiore (Pisa)",
+            institution: "ISTI Institute of CNR, Department of Computer Science University of Pisa and Scuola Normale Superiore (Pisa)",
             lab: "Knowledge Discovery and Data Mining Laboratory, Mobility Team",
             host: "Luca Pappalardo"
         },
