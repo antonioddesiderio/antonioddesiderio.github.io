@@ -13,9 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
     setupStudentFilters(); // New
     loadCollaborationsMap(); // New
     startIntro();
-    setupAssistant(); // New
-
-
+    setupAssistant();
+    setupEnergyUnderlines();
 
     // Init Backgrounds only on Desktop (> 768px)
     if (window.innerWidth > 768) {
@@ -251,19 +250,33 @@ function loadPublications() {
                 });
             }
 
+            const clearPubFilters = () => {
+                if (!filterContainer) return;
+                const buttons = filterContainer.querySelectorAll('.filter-btn');
+                buttons.forEach(b => {
+                    const isAll = b.getAttribute('data-filter') === 'all';
+                    b.classList.toggle('active', isAll);
+                    b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+                });
+                renderPapers('all');
+            };
+
             // Internal render function for PAPERS only (Bento Grid)
             const renderPapers = (filter) => {
                 if (!publicationsGrid) return;
                 publicationsGrid.innerHTML = '';
 
+                let shown = 0;
                 papers.forEach((pub, index) => {
                     // Check filter
                     if (filter !== 'all' && !pub.tags.includes(filter)) return;
+                    shown += 1;
 
                     const div = document.createElement('div');
                     
                     // Asymmetric logic: make first item and every 4th item "featured" (wide)
                     const isFeatured = filter === 'all' && (index === 0 || (index > 0 && index % 5 === 0));
+                    const isLead = shown === 1;
                     div.className = `bento-item ${isFeatured ? 'featured' : ''}`;
                     div.setAttribute('data-aos', 'fade-up');
 
@@ -281,6 +294,11 @@ function loadPublications() {
                         </div>`;
                     }
 
+                    if (isLead) {
+                        const venueShort = (pub.venue || 'paper').split(',')[0].trim();
+                        html += `<div class="paper-status">open · ${venueShort} · methods online</div>`;
+                    }
+
                     div.innerHTML = html;
                     
                     // Interaction: clicking the card opens the link
@@ -292,6 +310,20 @@ function loadPublications() {
 
                     publicationsGrid.appendChild(div);
                 });
+
+                if (shown === 0) {
+                    const shelf = document.createElement('div');
+                    shelf.className = 'empty-shelf';
+                    shelf.innerHTML = `
+                        <div class="empty-shelf-eyebrow">Library</div>
+                        <h3 class="empty-shelf-title">No papers in this shelf</h3>
+                        <p class="empty-shelf-copy">Nothing matches this filter yet. Clear it, or park a preprint here when it is ready to share.</p>
+                        <div class="empty-shelf-meta">0 results · filters still on</div>
+                        <button type="button" class="ghost-mono-btn empty-shelf-clear">Clear filters</button>
+                    `;
+                    shelf.querySelector('.empty-shelf-clear').addEventListener('click', clearPubFilters);
+                    publicationsGrid.appendChild(shelf);
+                }
             };
 
             // Initial Render
@@ -444,6 +476,30 @@ function loadStudents(filter = 'all') {
         
     // Sort students by year descending
     filtered.sort((a, b) => parseInt(b.year) - parseInt(a.year));
+
+    if (filtered.length === 0) {
+        const shelf = document.createElement('div');
+        shelf.className = 'empty-shelf';
+        shelf.innerHTML = `
+            <div class="empty-shelf-eyebrow">Supervision</div>
+            <h3 class="empty-shelf-title">No people in this shelf</h3>
+            <p class="empty-shelf-copy">Nothing matches this filter yet. Clear it to see the full timeline again.</p>
+            <div class="empty-shelf-meta">0 results · filters still on</div>
+            <button type="button" class="ghost-mono-btn empty-shelf-clear">Clear filters</button>
+        `;
+        shelf.querySelector('.empty-shelf-clear').addEventListener('click', () => {
+            const buttons = document.querySelectorAll('#students .filters-container .filter-btn');
+            buttons.forEach(b => {
+                const isAll = b.getAttribute('data-filter') === 'all';
+                b.classList.toggle('active', isAll);
+                b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+            });
+            loadStudents('all');
+        });
+        container.appendChild(shelf);
+        setTimeout(() => AOS.refresh(), 100);
+        return;
+    }
 
     filtered.forEach((student, index) => {
         const item = document.createElement('div');
@@ -656,6 +712,32 @@ function setupAssistant() {
                 });
             }
         }
+    });
+}
+
+function setupEnergyUnderlines() {
+    const headings = document.querySelectorAll('.section h2:not(.contacts-title)');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    headings.forEach(h2 => {
+        if (reduceMotion) {
+            h2.classList.add('energy-settled');
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                h2.classList.add('energy-armed');
+                setTimeout(() => {
+                    h2.classList.remove('energy-armed');
+                    h2.classList.add('energy-settled');
+                }, 420);
+                observer.unobserve(h2);
+            });
+        }, { threshold: 0.6 });
+
+        observer.observe(h2);
     });
 }
 

@@ -99,7 +99,6 @@
     pointer-events: auto;
 }
 
-/* Arrow for balloon */
 .assistant-balloon::after {
     content: '';
     position: absolute;
@@ -1297,5 +1296,143 @@ body.nav-open {
 @media (max-width: 768px) {
     .assistant-img {
         width: 96px;
+    }
+}
+
+/* --- Empty filter shelf --- */
+.empty-shelf {
+    grid-column: 1 / -1;
+    max-width: 520px;
+    margin: var(--space-md) 0 var(--space-2xl);
+    padding: var(--space-xl);
+    border: 1px solid var(--border-color);
+    border-radius: var(--space-xs);
+    background: var(--bg-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+#students-timeline .empty-shelf {
+    margin-left: var(--space-2xl);
+}
+
+.empty-shelf-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    margin-bottom: var(--space-sm);
+}
+
+.empty-shelf-title {
+    font-size: var(--step-1);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--space-sm);
+    position: relative;
+    display: inline-block;
+}
+
+.empty-shelf-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: calc(-1 * var(--space-2xs));
+    width: var(--space-4xl);
+    height: 3px;
+    background: var(--accent-color);
+}
+
+.empty-shelf-copy {
+    margin: var(--space-xl) 0 0;
+    max-width: 42ch;
+    font-size: var(--step-0);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.empty-shelf-meta {
+    margin-top: var(--space-xl);
+    padding: var(--space-md);
+    border: 1px dashed var(--border-color);
+    border-radius: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: #888;
+}
+
+.empty-shelf-clear {
+    margin-top: var(--space-lg);
+}
+
+.paper-status {
+    margin-top: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #888;
+    letter-spacing: 0.02em;
+}
+
+/* Ghost mono controls (skip / CV / clear) */
+.ghost-mono-btn,
+a.ghost-mono-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-primary);
+    background: var(--bg-color);
+    border: 1px solid var(--text-primary);
+    border-radius: 0;
+    padding: var(--space-sm) var(--space-xl);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ghost-mono-btn:hover,
+.ghost-mono-btn:focus-visible,
+a.ghost-mono-btn:hover,
+a.ghost-mono-btn:focus-visible {
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    background: var(--bg-color);
+    transform: none;
+    font-weight: 400;
+}
+
+.ghost-mono-btn:focus-visible,
+a.ghost-mono-btn:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+/* --- Energy underline on section h2 --- */
+.section h2::after {
+    background: var(--accent-color);
+    transform-origin: left center;
+    transition: background 0.45s ease, width 0.45s var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.section h2.energy-armed::after {
+    background: var(--rainbow-accent);
+    width: min(140px, 40%);
+}
+
+.section h2.energy-settled::after {
+    background: var(--accent-color);
+    width: var(--space-4xl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section h2.energy-armed::after,
+    .section h2.energy-settled::after {
+        transition: none;
+        background: var(--accent-color);
+        width: var(--space-4xl);
     }
 }
